@@ -9,14 +9,16 @@ Deterministic paper-trading bot for make.fun's `pumpfun-replay` template
 
 ## Strategy
 
-- Entry: bonding curves holding 3–78 SOL of real reserves, at least 18
-  trades seen, price up over a 300-slot window and still rising over a
-  70-slot window, with broad recent buy pressure (distinct buyers, buy SOL
-  ahead of sell SOL) and no single large dump in the window.
-- Two size tiers: strong signals buy up to 0.35 SOL, weaker breadth signals
-  up to 0.06 SOL; both capped under the per-order reserve limit.
-- Exit: hard take-profit, trailing stop armed after a solid gain, hard
-  stop-loss, stagnation exit, and a maximum holding time.
+- Entry tiers on bonding curves holding 3–78 SOL of real reserves, at
+  least 18 trades seen, no single large dump in the last 300 slots:
+  (A) deep dip from the seen peak on a still-liquid curve once buy
+  pressure returns, or clean accumulation with no sellers at all;
+  (B) strong momentum (+50% over 300 slots), sized small;
+  (C) liquid curves grinding up, tiny size for distinct-mint breadth.
+- Sizes: A up to 0.20 SOL, B up to 0.05 SOL, C up to 0.025 SOL, all
+  capped under the per-order reserve limit.
+- Exit: hard take-profit, trailing stop, hard stop-loss, stagnation
+  exit, and a maximum holding time.
 - One round trip per mint, at most five open positions, no clock, no
   randomness, no network: the same batches always produce the same orders.
 
